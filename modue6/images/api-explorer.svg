@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t d">
+  <title id="t">API Explorer output</title>
+  <desc id="d">Excerpt of real output from api_explorer.py: GET /users returns 200 OK with 10 users, POST /posts returns 201 Created, and GET /posts/0 returns 404 Not Found as expected. It ends with: all 12 calls behaved as expected.</desc>
+  <rect width="640" height="360" rx="12" fill="#1B1F3B"/>
+  <rect width="640" height="40" rx="12" fill="#262B52"/>
+  <rect y="28" width="640" height="12" fill="#262B52"/>
+  <circle cx="24" cy="20" r="6" fill="#FF6B6B"/>
+  <circle cx="44" cy="20" r="6" fill="#FFE45C"/>
+  <circle cx="64" cy="20" r="6" fill="#5CD69B"/>
+  <text x="320" y="25" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#A3A9C9">module4final</text>
+
+  <g font-family="Consolas, 'Cascadia Code', Menlo, monospace" font-size="12" fill="#E8EAF6">
+    <text x="24" y="66"><tspan fill="#FFE45C">$</tspan>&#160;python&#160;api_explorer.py</text>
+    <text x="24" y="88" fill="#FFE45C" font-weight="700">API&#160;EXPLORER&#160;&#160;|&#160;&#160;Module&#160;4&#160;REST&#160;API&#160;field&#160;notes</text>
+
+    <text x="24" y="114" fill="#93A5FF" font-weight="700">JSONPLACEHOLDER&#160;&#160;|&#160;&#160;simulated&#160;social&#160;content&#160;API</text>
+    <text x="24" y="134">&#160;&#160;GET&#160;https://jsonplaceholder.typicode.com/users</text>
+    <text x="24" y="152" fill="#5CD69B">&#160;&#160;Status:&#160;200&#160;OK</text>
+    <text x="24" y="170" fill="#A3A9C9">&#160;&#160;Summary:&#160;10&#160;users;&#160;sample:&#160;Leanne&#160;Graham,&#160;Ervin&#160;Howell,&#160;Clementine&#160;Bauch</text>
+
+    <text x="24" y="194">&#160;&#160;POST&#160;https://jsonplaceholder.typicode.com/posts</text>
+    <text x="24" y="212" fill="#5CD69B">&#160;&#160;Status:&#160;201&#160;Created</text>
+    <text x="24" y="230" fill="#A3A9C9">&#160;&#160;Summary:&#160;created&#160;post&#160;id=101,&#160;title='API&#160;Explorer'</text>
+
+    <text x="24" y="254">&#160;&#160;GET&#160;https://jsonplaceholder.typicode.com/posts/0</text>
+    <text x="24" y="272" fill="#FF8A8A">&#160;&#160;Status:&#160;404&#160;Not&#160;Found</text>
+    <text x="24" y="290" fill="#A3A9C9">&#160;&#160;Summary:&#160;failed&#160;as&#160;expected;&#160;the&#160;server&#160;returned&#160;no&#160;error&#160;details</text>
+
+    <text x="24" y="314" fill="#A3A9C9">&#160;&#160;⋮</text>
+    <text x="24" y="338" fill="#5CD69B">Exploration&#160;finished:&#160;all&#160;12&#160;calls&#160;behaved&#160;as&#160;expected.</text>
+  </g>
+</svg>

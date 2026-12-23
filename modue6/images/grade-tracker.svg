@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t d">
+  <title id="t">Student Grade Tracker output</title>
+  <desc id="d">Real terminal output of grade_tracker.py: 15 students loaded, class average 79.4, highest 95.2, lowest 58.2, the grade distribution and the top five students, with the report written to grade_report.txt.</desc>
+  <rect width="640" height="360" rx="12" fill="#1B1F3B"/>
+  <rect width="640" height="40" rx="12" fill="#262B52"/>
+  <rect y="28" width="640" height="12" fill="#262B52"/>
+  <circle cx="24" cy="20" r="6" fill="#FF6B6B"/>
+  <circle cx="44" cy="20" r="6" fill="#FFE45C"/>
+  <circle cx="64" cy="20" r="6" fill="#5CD69B"/>
+  <text x="320" y="25" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#A3A9C9">grade-tracker</text>
+
+  <g font-family="Consolas, 'Cascadia Code', Menlo, monospace" font-size="12" fill="#E8EAF6">
+    <text x="28" y="68"><tspan fill="#FFE45C">$</tspan>&#160;python&#160;grade_tracker.py</text>
+    <text x="28" y="88" fill="#A3A9C9">Loading&#160;student&#160;data...</text>
+    <text x="28" y="106" fill="#A3A9C9">&#160;&#160;Loaded&#160;15&#160;students.</text>
+
+    <text x="28" y="134" fill="#93A5FF" font-weight="700">---&#160;Summary&#160;---</text>
+    <text x="28" y="152">Total&#160;students:&#160;&#160;&#160;15</text>
+    <text x="28" y="170">Class&#160;average:&#160;&#160;&#160;&#160;<tspan fill="#5CD69B">79.4</tspan></text>
+    <text x="28" y="188">Highest&#160;average:&#160;&#160;95.2</text>
+    <text x="28" y="206">Lowest&#160;average:&#160;&#160;&#160;58.2</text>
+
+    <text x="28" y="234" fill="#93A5FF" font-weight="700">Top&#160;5&#160;students:</text>
+    <text x="28" y="252">&#160;&#160;Eve&#160;Williams&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;95.2&#160;&#160;(A)</text>
+    <text x="28" y="270">&#160;&#160;Noah&#160;Garcia&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;93.0&#160;&#160;(A)</text>
+    <text x="28" y="288">&#160;&#160;Alice&#160;Johnson&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;91.5&#160;&#160;(A)</text>
+    <text x="28" y="306">&#160;&#160;Jack&#160;Taylor&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;89.0&#160;&#160;(B)</text>
+    <text x="28" y="324">&#160;&#160;Grace&#160;Lee&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;86.8&#160;&#160;(B)</text>
+
+    <text x="372" y="134" fill="#93A5FF" font-weight="700">Grade&#160;Distribution:</text>
+    <text x="372" y="152">&#160;&#160;A:&#160;3</text>
+    <text x="372" y="170">&#160;&#160;B:&#160;4</text>
+    <text x="372" y="188">&#160;&#160;C:&#160;5</text>
+    <text x="372" y="206">&#160;&#160;D:&#160;2</text>
+    <text x="372" y="224">&#160;&#160;F:&#160;1</text>
+    <text x="372" y="242">&#160;&#160;N/A:&#160;0</text>
+
+    <text x="372" y="324" fill="#5CD69B">Report&#160;written&#160;to&#160;grade_report.txt</text>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t d">
+  <title id="t">Pokémon Weather Report output</title>
+  <desc id="d">Excerpt of a real run of dashboard.py for San Diego: clear sky at 8.8 °C boosts Dark, Psychic and Ghost types, the Pokémon of the Day is #0251 Celebi (Psychic and Grass) with stats of 100 each, its Psychic typing is boosted, and both APIs answered every request.</desc>
+  <rect width="640" height="360" rx="12" fill="#1B1F3B"/>
+  <rect width="640" height="40" rx="12" fill="#262B52"/>
+  <rect y="28" width="640" height="12" fill="#262B52"/>
+  <circle cx="24" cy="20" r="6" fill="#FF6B6B"/>
+  <circle cx="44" cy="20" r="6" fill="#FFE45C"/>
+  <circle cx="64" cy="20" r="6" fill="#5CD69B"/>
+  <text x="320" y="25" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#A3A9C9">Multi-API-Dashboard</text>
+
+  <!-- The report's double-line banner -->
+  <rect x="24" y="76" width="432" height="40" fill="none" stroke="#93A5FF" stroke-width="1"/>
+  <rect x="27" y="79" width="426" height="34" fill="none" stroke="#93A5FF" stroke-width="1"/>
+
+  <g font-family="Consolas, 'Cascadia Code', Menlo, monospace" font-size="12" fill="#E8EAF6">
+    <text x="24" y="64"><tspan fill="#FFE45C">$</tspan>&#160;python&#160;dashboard.py&#160;San&#160;Diego</text>
+    <text x="240" y="94" text-anchor="middle" fill="#FFE45C" font-weight="700">POKÉMON&#160;WEATHER&#160;REPORT</text>
+    <text x="240" y="108" text-anchor="middle" fill="#A3A9C9">Tuesday&#160;22&#160;December&#160;2026</text>
+
+    <text x="24" y="140" fill="#93A5FF" font-weight="700">&#160;WEATHER&#160;·&#160;San&#160;Diego,&#160;California,&#160;United&#160;States</text>
+    <text x="24" y="158">&#160;&#160;&#160;Now&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Clear&#160;sky,&#160;8.8&#160;°C&#160;(feels&#160;like&#160;5.8&#160;°C)</text>
+    <text x="24" y="176">&#160;&#160;&#160;Boosts&#160;&#160;&#160;&#160;&#160;&#160;Dark,&#160;Psychic&#160;and&#160;Ghost&#160;types&#160;(clear&#160;night&#160;weather)</text>
+
+    <text x="24" y="202" fill="#93A5FF" font-weight="700">&#160;POKÉMON&#160;OF&#160;THE&#160;DAY&#160;·&#160;#0251&#160;Celebi</text>
+    <text x="24" y="220">&#160;&#160;&#160;Type&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Psychic&#160;/&#160;Grass</text>
+    <text x="24" y="238">&#160;&#160;&#160;HP&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;100</text>
+    <text x="24" y="256">&#160;&#160;&#160;Attack&#160;&#160;&#160;&#160;100</text>
+    <text x="24" y="274">&#160;&#160;&#160;Total&#160;&#160;&#160;&#160;&#160;600</text>
+
+    <text x="24" y="300" fill="#93A5FF" font-weight="700">&#160;WEATHER&#160;MATCH-UP</text>
+    <text x="24" y="318">&#160;&#160;&#160;Boosted&#160;&#160;&#160;&#160;&#160;Yes,&#160;its&#160;Psychic&#160;typing&#160;is&#160;powered&#160;up&#160;today</text>
+    <text x="24" y="342" fill="#5CD69B">&#160;Requests:&#160;Open-Meteo&#160;2/2&#160;ok&#160;·&#160;PokeAPI&#160;4/4&#160;ok</text>
+  </g>
+
+  <!-- Stat bars, drawn as in the report: 9 of 24 blocks filled for 100 -->
+  <g>
+    <rect x="138" y="229" width="158" height="11" fill="#3A4070"/>
+    <rect x="138" y="229" width="59" height="11" fill="#FFE45C"/>
+    <rect x="138" y="247" width="158" height="11" fill="#3A4070"/>
+    <rect x="138" y="247" width="59" height="11" fill="#FFE45C"/>
+  </g>
+</svg>

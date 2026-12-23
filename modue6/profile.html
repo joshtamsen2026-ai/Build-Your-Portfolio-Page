@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Profile</title>  <!-- This text shows in the browser tab -->
+    <!--
+        Page outline: <header> (name + nav) → <main> (about, projects, skills) → <footer> (contact).
+        Styles, fonts and the small structure-view script all ship with this folder,
+        so the page opens straight from disk with no build step and no outside requests.
+    -->
+    <meta name="description" content="Joshua Tamsen, AI Engineering Student at Coding Temple: projects, skills and contact details.">
+    <meta name="author" content="Joshua Tamsen">
+
+    <!-- Link previews (Open Graph) for when the page is shared -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Joshua Tamsen | Developer Profile">
+    <meta property="og:description" content="AI Engineering Student at Coding Temple. Python, SQL, FastAPI and testing projects.">
+    <meta property="profile:first_name" content="Joshua">
+    <meta property="profile:last_name" content="Tamsen">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F7F8FC" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12152B" media="(prefers-color-scheme: dark)">
+    <!-- Inline SVG favicon: no extra file, no 404 in the console -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232D4BFF'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23FFE45C'%3EJT%3C/text%3E%3C/svg%3E">
+
+    <!-- Structured data: tells search engines whose profile this is -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Joshua Tamsen",
+        "jobTitle": "AI Engineering Student",
+        "affiliation": { "@type": "EducationalOrganization", "name": "Coding Temple" },
+        "email": "mailto:joshtamsen2026@gmail.com",
+        "telephone": "+1-858-345-0413",
+        "sameAs": ["https://github.com/joshtamsen2026-ai"],
+        "knowsAbout": ["Python", "pandas", "matplotlib", "SQL", "SQLAlchemy", "FastAPI", "Pydantic", "REST API design", "JavaScript", "Streamlit", "Prompt engineering", "Retrieval-augmented generation", "ChromaDB", "Docker", "GitHub Actions", "Git", "pytest"]
+    }
+    </script>
+
+    <style>
+        /* ---------- Fonts (self-hosted, open-source SIL OFL) ---------- */
+        @font-face {
+            font-family: "Bricolage Grotesque";
+            src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2");
+            font-weight: 400 800;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "Newsreader";
+            src: url("fonts/newsreader-latin.woff2") format("woff2");
+            font-weight: 400 600;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* ---------- Design tokens ---------- */
+        :root {
+            --paper: #F7F8FC;
+            --ink: #1B1F3B;
+            --cobalt: #2D4BFF;
+            --highlighter: #FFE45C;
+            --slate: #5A6080;
+            --mist: #E3E6F2;
+            --band: #1B1F3B;          /* footer background */
+            --band-ink: #F7F8FC;
+            --band-link: #FFE45C;
+
+            --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+            --font-body: "Newsreader", Georgia, "Times New Roman", serif;
+            --font-code: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+
+            --measure: 40rem;
+            --page: 68rem;
+            --gutter: clamp(1.25rem, 5vw, 3rem);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --paper: #12152B;
+                --ink: #E8EAF6;
+                --cobalt: #93A5FF;
+                --slate: #A3A9C9;
+                --mist: #2A2F52;
+                --band: #0B0E22;
+                --band-ink: #E8EAF6;
+            }
+        }
+
+        /* ---------- Base ---------- */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--font-body);
+            font-size: 1.1875rem;
+            line-height: 1.65;
+            font-optical-sizing: auto;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            line-height: 1.1;
+            margin: 0;
+            text-wrap: balance;
+        }
+
+        p { margin: 0 0 1.1em; max-width: var(--measure); text-wrap: pretty; }
+        p:last-child { margin-bottom: 0; }
+
+        a {
+            color: var(--cobalt);
+            text-decoration-thickness: 0.08em;
+            text-underline-offset: 0.18em;
+        }
+        a:hover { text-decoration-thickness: 0.14em; }
+
+        :focus-visible {
+            outline: 3px solid var(--cobalt);
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+
+        strong { font-weight: 600; }
+
+        .skip-link {
+            position: absolute;
+            left: var(--gutter);
+            top: -4rem;
+            z-index: 10;
+            padding: 0.6rem 1rem;
+            background: var(--ink);
+            color: var(--paper);
+            font-family: var(--font-display);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .skip-link:focus { top: 1rem; }
+
+        .wrap {
+            max-width: var(--page);
+            margin-inline: auto;
+            padding-inline: var(--gutter);
+        }
+
+        /* ---------- Header ---------- */
+        .site-header {
+            padding-block: clamp(3rem, 10vw, 7rem) 2.5rem;
+            border-bottom: 1px solid var(--mist);
+        }
+
+        .site-header h1 {
+            font-size: clamp(3.25rem, 12vw, 8.75rem);
+            font-weight: 800;
+            font-variation-settings: "opsz" 96;
+            letter-spacing: -0.045em;
+            line-height: 0.88;
+            margin-left: -0.04em;     /* optical alignment of the A */
+        }
+
+        .tagline {
+            margin: 1.5rem 0 0;
+            font-family: var(--font-display);
+            font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+            font-weight: 500;
+            color: var(--slate);
+        }
+
+        .header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem 2rem;
+            margin-top: clamp(2.5rem, 6vw, 4rem);
+        }
+
+        nav {
+            font-family: var(--font-display);
+            font-size: 1.0625rem;
+            font-weight: 600;
+        }
+        nav a {
+            display: inline-block;
+            padding-block: 0.65rem;   /* 44px+ tap target */
+            color: var(--ink);
+            text-decoration: none;
+            background-image: linear-gradient(var(--cobalt), var(--cobalt));
+            background-size: 0 2px;
+            background-position: 0 calc(100% - 0.5rem);
+            background-repeat: no-repeat;
+            transition: background-size 0.2s ease;
+        }
+        nav .sep {
+            margin-inline: 0.3rem;
+            color: var(--slate);
+            font-weight: 400;
+        }
+
+        /* Text for screen readers only */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+        nav a:hover, nav a:focus-visible { background-size: 100% 2px; }
+
+        /* Structure switch */
+        .xray-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.55rem 0.9rem 0.55rem 0.6rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--ink);
+            font: 600 0.9375rem/1 var(--font-display);
+            cursor: pointer;
+        }
+        .xray-toggle[hidden] { display: none; }
+        .xray-toggle .track {
+            position: relative;
+            width: 2.25rem;
+            height: 1.25rem;
+            border-radius: 999px;
+            background: var(--mist);
+            transition: background-color 0.2s ease;
+        }
+        .xray-toggle .track::after {
+            content: "";
+            position: absolute;
+            top: 0.1875rem;
+            left: 0.1875rem;
+            width: 0.875rem;
+            height: 0.875rem;
+            border-radius: 50%;
+            background: var(--ink);
+            transition: transform 0.2s ease;
+        }
+        .xray-toggle[aria-pressed="true"] .track { background: var(--highlighter); }
+        .xray-toggle[aria-pressed="true"] .track::after { transform: translateX(1rem); background: #1B1F3B; }
+
+        /* ---------- Main sections ---------- */
+        main { padding-block: 1rem 2rem; }
+
+        main > section {
+            display: grid;
+            gap: 1.25rem 3rem;
+            padding-block: clamp(3rem, 8vw, 5.5rem);
+            scroll-margin-top: 1.5rem;
+        }
+        main > section + section { border-top: 1px solid var(--mist); }
+
+        @media (min-width: 56rem) {
+            main > section { grid-template-columns: 14rem minmax(0, var(--measure)); }
+            main > section > h2 { position: sticky; top: 2rem; align-self: start; }
+        }
+
+        main h2 {
+            font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Projects */
+        #projects article { padding-block: 2rem; }
+        #projects article:first-of-type { padding-top: 0.25rem; }
+        #projects article + article { border-top: 1px solid var(--mist); }
+
+        /* Heading comes first in the code (better for screen readers),
+           the picture is moved above it visually. */
+        #projects article { display: flex; flex-direction: column; }
+        #projects figure { order: -1; margin: 0 0 1.25rem; }
+        #projects figcaption {
+            margin-top: 0.5rem;
+            font: 400 0.875rem/1.4 var(--font-display);
+            color: var(--slate);
+        }
+        #projects article img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            background: #FFFFFF;
+        }
+        @media (prefers-color-scheme: dark) {
+            #projects article img { outline: 1px solid var(--mist); }
+        }
+
+        #projects h3 {
+            font-size: 1.5rem;
+            font-weight: 650;
+            letter-spacing: -0.015em;
+            margin-bottom: 0.6rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.1rem 0 0;
+            padding: 0;
+            list-style: none;
+            font: 500 0.875rem/1 var(--font-display);
+        }
+        .tags li {
+            padding: 0.4rem 0.6rem;
+            border: 1px solid var(--mist);
+            border-radius: 4px;
+            color: var(--slate);
+        }
+        .repo-link { margin: 1rem 0 0; }
+        .repo-link a {
+            font: 600 0.9375rem/1.4 var(--font-display);
+            color: var(--cobalt);
+            text-underline-offset: 0.2em;
+        }
+
+        /* Skills */
+        .skills-intro { color: var(--slate); }
+        .skill-group { margin-top: 2.25rem; }
+        #skills h3 {
+            font-size: 1.1875rem;
+            font-weight: 650;
+            letter-spacing: -0.01em;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--ink);
+        }
+        .skill-list {
+            display: grid;
+            gap: 0 2.5rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+        @media (min-width: 40rem) { .skill-list { grid-template-columns: 1fr 1fr; } }
+        .skill-list li {
+            display: flex;
+            align-items: baseline;
+            gap: 0.85rem;
+            padding-block: 0.9rem;
+            border-bottom: 1px solid var(--mist);
+        }
+        .skill-list li::before {
+            content: "";
+            flex: none;
+            width: 0.5rem;
+            height: 0.5rem;
+            background: var(--cobalt);
+            transform: translateY(-0.1rem);
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            background: var(--band);
+            color: var(--band-ink);
+            padding-block: clamp(3.5rem, 9vw, 6rem) 2.5rem;
+            scroll-margin-top: 0;
+        }
+        footer h2 {
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            margin-bottom: 2rem;
+        }
+        footer address { font-style: normal; }
+        footer address p { font-size: 1.25rem; }
+        footer a { color: var(--band-link); }
+        footer :focus-visible { outline-color: var(--band-link); }
+        .footer-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.75rem 2rem;
+            margin-top: clamp(3rem, 8vw, 5rem);
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(247, 248, 252, 0.18);
+            font-size: 1rem;
+        }
+        .footer-bottom .copyright { margin: 0; opacity: 0.8; }
+        .back-to-top { font-family: var(--font-display); font-weight: 600; }
+
+        /* ---------- Structure view ("X-ray") ----------
+           Toggled by the switch in the header. It labels each semantic
+           element with its tag so the hierarchy is visible without DevTools. */
+        .xray :is(header, nav, main, section, article, footer, address) {
+            position: relative;
+            outline: 2px dashed var(--cobalt);
+            outline-offset: 6px;
+        }
+        .xray header { outline-offset: -10px; }
+        .xray main > section { outline-offset: -6px; }
+        .xray article { outline-style: dotted; outline-offset: -2px; }
+        .xray #projects article { padding: 2.5rem 0.75rem 1.5rem; }   /* room for the label inside the box */
+        .xray footer { outline-color: var(--highlighter); outline-offset: -10px; }
+        .xray address { outline-color: var(--highlighter); }
+
+        .xray :is(header, nav, main, section, article, footer, address)::before {
+            position: absolute;
+            top: -1.75rem;
+            left: -6px;
+            z-index: 2;
+            padding: 0.25rem 0.5rem;
+            background: var(--highlighter);
+            color: #1B1F3B;
+            font: 600 0.75rem/1 var(--font-code);
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .xray header::before  { content: "<header>"; top: 1.25rem; left: var(--gutter); }
+        .xray nav::before     { content: "<nav>"; }
+        .xray main::before    { content: "<main>"; left: auto; right: -6px; top: 0.25rem; }
+        .xray section::before { content: "<section id=\"" attr(id) "\">"; top: 1rem; left: 0; }
+        .xray article::before { content: "<article>"; top: 0.6rem; left: 0; }
+        .xray footer::before  { content: "<footer id=\"contact\">"; top: 1.25rem; left: var(--gutter); }
+        .xray address::before { content: "<address>"; top: -1.6rem; }
+
+        .xray-legend {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            z-index: 5;
+            max-width: 19rem;
+            margin: 0;
+            padding: 0.85rem 1rem;
+            background: var(--highlighter);
+            color: #1B1F3B;
+            font: 500 0.9375rem/1.45 var(--font-display);
+            box-shadow: 4px 4px 0 #1B1F3B;
+        }
+        .xray-legend[hidden] { display: none; }
+
+        /* ---------- The one orchestrated moment: page load ---------- */
+        @media (prefers-reduced-motion: no-preference) {
+            .site-header h1 { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+            .tagline        { animation: rise 0.9s 0.15s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+            .header-row     { animation: fade 0.8s 0.35s ease both; }
+        }
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(0.35em); }
+            to   { opacity: 1; transform: none; }
+        }
+        @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; }
+        }
+
+        /* ---------- Print ---------- */
+        @media print {
+            .skip-link, .xray-toggle, .xray-legend { display: none !important; }
+            body { background: #fff; color: #000; font-size: 11pt; }
+            footer { background: none; color: #000; }
+            footer a, a { color: #000; }
+            main > section { padding-block: 1.5rem; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+        <div class="wrap">
+            <h1>Joshua Tamsen</h1>  <!-- The main heading of the page -->
+            <p class="tagline">AI Engineering Student | Coding Temple</p>
+
+            <div class="header-row">
+                <nav aria-label="Page sections">  <!-- Navigation section -->
+                    <!-- The | separators are decorative, so screen readers skip them -->
+                    <a href="#about">About</a> <span class="sep" aria-hidden="true">|</span>
+                    <a href="#projects">Projects</a> <span class="sep" aria-hidden="true">|</span>
+                    <a href="#skills">Skills</a> <span class="sep" aria-hidden="true">|</span>
+                    <a href="#contact">Contact</a>
+                </nav>
+
+                <!-- Hidden until JavaScript runs, so it never appears as a dead button -->
+                <button type="button" class="xray-toggle" id="xray-toggle" aria-pressed="false" hidden>
+                    <span class="track" aria-hidden="true"></span>
+                    Show HTML structure
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <!-- About Section -->
+        <section id="about" aria-labelledby="about-title">  <!-- id="about" lets the nav link jump here -->
+            <h2 id="about-title">About Me</h2>
+            <div>
+                <p>I'm a career changer transitioning into AI engineering. Previously, I worked in construction for more than 10 years, where I developed strong problem-solving and communication skills. Now I'm building the technical foundation to create AI-powered applications.</p>
+                <p>Construction and software have more in common than most people expect. On a job site you work from a plan, build on a solid foundation, check your work against the spec, and catch problems early, before they become expensive. I bring the same habits to code: I break big problems into small steps, test as I go, and care about building things that hold up under real use.</p>
+                <p>Currently working through the <strong>AI Engineering Foundations</strong> program at Coding Temple, where I've already built Python applications, designed databases with SQLAlchemy, and created REST APIs with FastAPI.</p>
+                <p>Every module in the program ends with a working project. So far that includes a command-line grade tracker that turns CSV data into summary reports, an object-oriented pandas pipeline that cleans messy datasets and charts the results, and a FastAPI backend with JWT authentication, full CRUD operations and automated tests in pytest. Right now I'm learning web essentials and Streamlit, so I can put clean, usable interfaces in front of the APIs I build.</p>
+                <p>Next, I'm moving into applied AI: embeddings, semantic search and retrieval-augmented generation (RAG), followed by packaging applications with Docker and shipping them through CI/CD pipelines. My goal is to become an AI software engineer who builds practical, reliable tools that help people get real work done.</p>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" aria-labelledby="projects-title">
+            <h2 id="projects-title">Projects</h2>
+            <div>
+                <!-- Projects are listed in the order they were built in the course.
+                     Every picture comes from the project's own repository on GitHub. -->
+                <article aria-labelledby="project-grade-tracker">  <!-- Each project is a self-contained article -->
+                    <h3 id="project-grade-tracker">Student Grade Tracker</h3>
+                    <figure>
+                        <img src="images/grade-tracker.svg" width="640" height="360" decoding="async" alt="Terminal output of grade_tracker.py: 15 students loaded, class average 79.4, highest 95.2, lowest 58.2, the grade distribution, and the top five students led by Eve Williams at 95.2.">
+                        <figcaption>Real output from running grade_tracker.py on the repository's students.csv.</figcaption>
+                    </figure>
+                    <p>A command-line Python application that reads student data from CSV files, calculates averages, and generates summary reports. Built with proper error handling and virtual environment management.</p>
+                    <ul class="tags" aria-label="Built with">
+                        <li>Python</li>
+                        <li>csv module</li>
+                        <li>unittest</li>
+                    </ul>
+                    <p class="repo-link"><a href="https://github.com/joshtamsen2026-ai/grade-tracker" target="_blank" rel="noopener noreferrer">View the code on GitHub<span class="visually-hidden">: Student Grade Tracker (opens in a new tab)</span></a></p>
+                </article>
+
+                <article aria-labelledby="project-data-pipeline">
+                    <h3 id="project-data-pipeline">Data Processing Pipeline</h3>
+                    <figure>
+                        <img src="images/data-pipeline.png" width="1280" height="720" decoding="async" alt="Employee survey dashboard made with matplotlib: average salary by department, led by Marketing at $124,048; average satisfaction by department, led by Finance at 5.8; headcount by office, led by New York at 146; and a salary histogram with a median of $118,183.">
+                        <figcaption>Real dashboard generated by the pipeline (the first four of its charts).</figcaption>
+                    </figure>
+                    <p>An OOP-based data pipeline that cleans messy datasets using pandas, performs analysis with grouping and aggregation, and generates visualizations with matplotlib.</p>
+                    <ul class="tags" aria-label="Built with">
+                        <li>Python OOP</li>
+                        <li>pandas</li>
+                        <li>matplotlib</li>
+                    </ul>
+                    <p class="repo-link"><a href="https://github.com/joshtamsen2026-ai/module-2-final-project" target="_blank" rel="noopener noreferrer">View the code on GitHub<span class="visually-hidden">: Data Processing Pipeline (opens in a new tab)</span></a></p>
+                </article>
+
+                <article aria-labelledby="project-library">
+                    <h3 id="project-library">Library Management System</h3>
+                    <figure>
+                        <img src="images/library-schema.svg" width="640" height="360" decoding="async" alt="Database diagram of seven tables: authors and books linked many-to-many through book_authors, genres and books through book_genres, and books and members linked by borrowings with checkout and return dates.">
+                        <figcaption>The project's database schema, drawn from its README.</figcaption>
+                    </figure>
+                    <p>A menu-driven library app built on SQLite and SQLAlchemy, with seven related tables for books, authors, genres, members and loans. It enforces 14-day loans and the other library rules with database constraints and transactions, shows results in Rich tables, exports CSV and Word reports, and has unit tests for every CRUD function and menu option.</p>
+                    <ul class="tags" aria-label="Built with">
+                        <li>Python</li>
+                        <li>SQLAlchemy</li>
+                        <li>SQLite</li>
+                        <li>pandas</li>
+                        <li>Rich</li>
+                        <li>unittest</li>
+                    </ul>
+                    <p class="repo-link"><a href="https://github.com/joshtamsen2026-ai/library-management-system" target="_blank" rel="noopener noreferrer">View the code on GitHub<span class="visually-hidden">: Library Management System (opens in a new tab)</span></a></p>
+                </article>
+
+                <article aria-labelledby="project-api-explorer">
+                    <h3 id="project-api-explorer">API Explorer &amp; Study Tracker API Design</h3>
+                    <figure>
+                        <img src="images/api-explorer.svg" width="640" height="360" decoding="async" alt="Terminal output of api_explorer.py: GET users returns 200 OK with 10 users, POST posts returns 201 Created, GET posts/0 returns 404 Not Found as expected, and all 12 calls behaved as expected.">
+                        <figcaption>Excerpt of real output from api_explorer.py, showing 3 of its 12 calls.</figcaption>
+                    </figure>
+                    <p>A typed command-line tool that makes 12 live calls to three public REST APIs (JSONPlaceholder, PokeAPI and Open-Meteo), covering collections, filters, nested resources, a simulated POST and a deliberate 404. It retries GET requests that fail for temporary reasons, has an offline pytest suite, and comes with a written design for a Study Tracker API.</p>
+                    <ul class="tags" aria-label="Built with">
+                        <li>Python</li>
+                        <li>requests</li>
+                        <li>REST APIs</li>
+                        <li>pytest</li>
+                    </ul>
+                    <p class="repo-link"><a href="https://github.com/joshtamsen2026-ai/module4final" target="_blank" rel="noopener noreferrer">View the code on GitHub<span class="visually-hidden">: API Explorer and Study Tracker API Design (opens in a new tab)</span></a></p>
+                </article>
+
+                <article aria-labelledby="project-pokemon-weather">
+                    <h3 id="project-pokemon-weather">Pokémon Weather Report</h3>
+                    <figure>
+                        <img src="images/pokemon-weather.svg" width="640" height="360" decoding="async" alt="Terminal output of dashboard.py for San Diego: clear sky at 8.8 °C boosts Dark, Psychic and Ghost types; the Pokémon of the Day is number 251, Celebi, a Psychic and Grass type whose Psychic typing is boosted; both APIs answered every request.">
+                        <figcaption>Excerpt of a real run for San Diego on 22 December 2026.</figcaption>
+                    </figure>
+                    <p>A multi-API dashboard that gets a city's live weather from Open-Meteo, picks a weather-themed Pokémon of the Day from PokeAPI, and shows its stats, type match-ups and how today's weather affects it. It uses only Python's standard library, keeps working when either API fails, and can simulate an outage to show it.</p>
+                    <ul class="tags" aria-label="Built with">
+                        <li>Python standard library</li>
+                        <li>Open-Meteo</li>
+                        <li>PokeAPI</li>
+                    </ul>
+                    <p class="repo-link"><a href="https://github.com/joshtamsen2026-ai/Multi-API-Dashboard" target="_blank" rel="noopener noreferrer">View the code on GitHub<span class="visually-hidden">: Pokémon Weather Report (opens in a new tab)</span></a></p>
+                </article>
+
+                <article aria-labelledby="project-task-api">
+                    <h3 id="project-task-api">AI-Ready Task Manager API</h3>
+                    <figure>
+                        <img src="images/task-api.svg" width="640" height="360" decoding="async" alt="The API's ten routes: health check, register, log in for a JWT, current user, and create, list, get, update with PATCH, delete and get a mock AI suggestion for tasks. All but the first three need a JWT.">
+                        <figcaption>The API's real routes. A lock marks the routes that need a JWT.</figcaption>
+                    </figure>
+                    <p>A FastAPI backend with JWT authentication, full CRUD operations, SQLAlchemy database integration, and automated testing with pytest.</p>
+                    <ul class="tags" aria-label="Built with">
+                        <li>FastAPI</li>
+                        <li>JWT</li>
+                        <li>SQLAlchemy</li>
+                        <li>Pydantic</li>
+                        <li>pytest</li>
+                    </ul>
+                    <p class="repo-link"><a href="https://github.com/joshtamsen2026-ai/module-5-final" target="_blank" rel="noopener noreferrer">View the code on GitHub<span class="visually-hidden">: AI-Ready Task Manager API (opens in a new tab)</span></a></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" aria-labelledby="skills-title">
+            <h2 id="skills-title">Skills</h2>
+            <div>
+                <p class="skills-intro">What I'm learning in Coding Temple's AI Software Engineering program, grouped by area.</p>
+
+                <!-- Each group is a heading plus an unordered list of skills -->
+                <div class="skill-group">
+                    <h3 id="skills-python">Python &amp; programming</h3>
+                    <ul class="skill-list" aria-labelledby="skills-python">  <!-- Unordered list for skills -->
+                        <li>Python (pandas, matplotlib, requests)</li>
+                        <li>Object-oriented programming</li>
+                        <li>Functional programming &amp; regular expressions</li>
+                        <li>Data structures &amp; Big O (linked lists, stacks, queues)</li>
+                        <li>File I/O &amp; virtual environments</li>
+                        <li>Problem decomposition &amp; debugging</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h3 id="skills-data">Data &amp; databases</h3>
+                    <ul class="skill-list" aria-labelledby="skills-data">
+                        <li>SQL &amp; SQLAlchemy ORM</li>
+                        <li>Relational modeling, joins &amp; aggregations</li>
+                        <li>Moving data from pandas to SQL</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h3 id="skills-backend">Backend &amp; APIs</h3>
+                    <ul class="skill-list" aria-labelledby="skills-backend">
+                        <li>FastAPI &amp; REST API Design</li>
+                        <li>HTTP methods, status codes &amp; headers</li>
+                        <li>Pydantic data validation</li>
+                        <li>Authentication with JWT, API keys &amp; OAuth</li>
+                        <li>API security (CORS, rate limiting, SQL injection)</li>
+                        <li>Postman, curl &amp; API documentation</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h3 id="skills-web">Web &amp; interfaces</h3>
+                    <ul class="skill-list" aria-labelledby="skills-web">
+                        <li>How the web works</li>
+                        <li>HTML, CSS &amp; JavaScript</li>
+                        <li>fetch &amp; async JavaScript</li>
+                        <li>Streamlit apps connected to FastAPI</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h3 id="skills-ai">Applied AI</h3>
+                    <ul class="skill-list" aria-labelledby="skills-ai">
+                        <li>How LLMs work (tokens, context windows, inference)</li>
+                        <li>Prompt engineering</li>
+                        <li>Embeddings, chunking &amp; semantic search</li>
+                        <li>Vector databases with ChromaDB</li>
+                        <li>Retrieval-augmented generation (RAG)</li>
+                        <li>Local LLMs with Ollama &amp; guardrails</li>
+                        <li>AI ethics, bias &amp; hallucinations</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h3 id="skills-tools">Tools, testing &amp; deployment</h3>
+                    <ul class="skill-list" aria-labelledby="skills-tools">
+                        <li>Git &amp; GitHub</li>
+                        <li>Testing with pytest</li>
+                        <li>Command line, VS Code, pip &amp; npm</li>
+                        <li>Docker &amp; Docker Compose</li>
+                        <li>CI/CD with GitHub Actions</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="wrap">
+            <h2>Contact</h2>
+            <address>  <!-- <address> is the HTML element for the page author's contact details -->
+                <p>Email: <a href="mailto:joshtamsen2026@gmail.com">joshtamsen2026@gmail.com</a></p>
+                <p>Phone: <a href="tel:+18583450413">858&#8209;345&#8209;0413</a></p>
+                <p>GitHub: <a href="https://github.com/joshtamsen2026-ai" target="_blank" rel="noopener noreferrer">github.com/joshtamsen2026-ai<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </address>
+            <div class="footer-bottom">
+                <p class="copyright">&copy; <time datetime="2026">2026</time> Joshua Tamsen</p>  <!-- &copy; displays the © symbol -->
+                <a class="back-to-top" href="#top">Back to top</a>
+            </div>
+        </div>
+    </footer>
+
+    <p class="xray-legend" id="xray-legend" role="status" hidden>
+        Dashed outlines mark the semantic elements a screen reader uses to move around this page. Press Esc to hide them.
+    </p>
+
+    <script>
+        // Structure view: outlines and labels every semantic element on the page.
+        (function () {
+            "use strict";
+            var root = document.documentElement;
+            var toggle = document.getElementById("xray-toggle");
+            var legend = document.getElementById("xray-legend");
+            if (!toggle || !legend) { return; }
+
+            function setStructureView(on) {
+                root.classList.toggle("xray", on);
+                toggle.setAttribute("aria-pressed", on ? "true" : "false");
+                legend.hidden = !on;
+            }
+
+            toggle.hidden = false;
+
+            toggle.addEventListener("click", function () {
+                setStructureView(toggle.getAttribute("aria-pressed") !== "true");
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && root.classList.contains("xray")) {
+                    setStructureView(false);
+                    toggle.focus();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t d">
+  <title id="t">Library Management System database schema</title>
+  <desc id="d">Entity-relationship diagram of the seven tables: authors and books are linked many-to-many through book_authors, genres and books through book_genres, and books and members are linked by borrowings, which records checkout and return dates.</desc>
+  <rect width="640" height="360" rx="12" fill="#F7F8FC"/>
+
+  <!-- Relationship lines: a bar marks the "one" side, a crow's foot the "many" side -->
+  <g fill="none" stroke="#5A6080" stroke-width="1.5">
+    <path d="M144 64 H170"/><path d="M150 58 V70"/><path d="M160 64 L170 58 M160 64 L170 70"/>
+    <path d="M298 64 H312 V150 H326"/><path d="M320 144 V156"/><path d="M308 64 L298 58 M308 64 L298 70"/>
+    <path d="M144 282 H170"/><path d="M150 276 V288"/><path d="M160 282 L170 276 M160 282 L170 288"/>
+    <path d="M298 282 H312 V205 H326"/><path d="M320 199 V211"/><path d="M308 282 L298 276 M308 282 L298 288"/>
+    <path d="M466 150 H481 V80 H496"/><path d="M472 144 V156"/><path d="M486 80 L496 74 M486 80 L496 86"/>
+    <path d="M560 226 V139"/><path d="M554 220 H566"/><path d="M560 149 L554 139 M560 149 L566 139"/>
+  </g>
+
+  <g font-family="Consolas, 'Cascadia Code', Menlo, monospace" font-size="11">
+    <!-- authors -->
+    <rect x="16" y="24" width="128" height="81" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.5"/>
+    <path d="M16 46 V30 a6 6 0 0 1 6 -6 H138 a6 6 0 0 1 6 6 V46 Z" fill="#1B1F3B"/>
+    <text x="24" y="40" fill="#FFFFFF" font-weight="700">authors</text>
+    <text x="24" y="63" fill="#1B1F3B">id</text><text x="136" y="63" text-anchor="end" fill="#2D4BFF">PK</text>
+    <text x="24" y="80" fill="#1B1F3B">name</text><text x="136" y="80" text-anchor="end" fill="#2D4BFF">UK</text>
+    <text x="24" y="97" fill="#1B1F3B">bio</text>
+
+    <!-- book_authors -->
+    <rect x="170" y="32" width="128" height="64" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.5"/>
+    <path d="M170 54 V38 a6 6 0 0 1 6 -6 H292 a6 6 0 0 1 6 6 V54 Z" fill="#1B1F3B"/>
+    <text x="178" y="48" fill="#FFFFFF" font-weight="700">book_authors</text>
+    <text x="178" y="71" fill="#1B1F3B">book_id</text><text x="290" y="71" text-anchor="end" fill="#2D4BFF">PK FK</text>
+    <text x="178" y="88" fill="#1B1F3B">author_id</text><text x="290" y="88" text-anchor="end" fill="#2D4BFF">PK FK</text>
+
+    <!-- books -->
+    <rect x="326" y="118" width="140" height="115" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="2"/>
+    <path d="M326 140 V124 a6 6 0 0 1 6 -6 H460 a6 6 0 0 1 6 6 V140 Z" fill="#2D4BFF"/>
+    <text x="334" y="134" fill="#FFFFFF" font-weight="700">books</text>
+    <text x="334" y="157" fill="#1B1F3B">id</text><text x="458" y="157" text-anchor="end" fill="#2D4BFF">PK</text>
+    <text x="334" y="174" fill="#1B1F3B">title</text>
+    <text x="334" y="191" fill="#1B1F3B">isbn</text><text x="458" y="191" text-anchor="end" fill="#2D4BFF">UK</text>
+    <text x="334" y="208" fill="#1B1F3B">year_published</text>
+    <text x="334" y="225" fill="#1B1F3B">available_copies</text>
+
+    <!-- borrowings -->
+    <rect x="496" y="24" width="128" height="115" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.5"/>
+    <path d="M496 46 V30 a6 6 0 0 1 6 -6 H618 a6 6 0 0 1 6 6 V46 Z" fill="#1B1F3B"/>
+    <text x="504" y="40" fill="#FFFFFF" font-weight="700">borrowings</text>
+    <text x="504" y="63" fill="#1B1F3B">id</text><text x="616" y="63" text-anchor="end" fill="#2D4BFF">PK</text>
+    <text x="504" y="80" fill="#1B1F3B">book_id</text><text x="616" y="80" text-anchor="end" fill="#2D4BFF">FK</text>
+    <text x="504" y="97" fill="#1B1F3B">member_id</text><text x="616" y="97" text-anchor="end" fill="#2D4BFF">FK</text>
+    <text x="504" y="114" fill="#1B1F3B">checkout_date</text>
+    <text x="504" y="131" fill="#1B1F3B">return_date</text>
+
+    <!-- genres -->
+    <rect x="16" y="250" width="128" height="64" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.5"/>
+    <path d="M16 272 V256 a6 6 0 0 1 6 -6 H138 a6 6 0 0 1 6 6 V272 Z" fill="#1B1F3B"/>
+    <text x="24" y="266" fill="#FFFFFF" font-weight="700">genres</text>
+    <text x="24" y="289" fill="#1B1F3B">id</text><text x="136" y="289" text-anchor="end" fill="#2D4BFF">PK</text>
+    <text x="24" y="306" fill="#1B1F3B">name</text><text x="136" y="306" text-anchor="end" fill="#2D4BFF">UK</text>
+
+    <!-- book_genres -->
+    <rect x="170" y="250" width="128" height="64" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.5"/>
+    <path d="M170 272 V256 a6 6 0 0 1 6 -6 H292 a6 6 0 0 1 6 6 V272 Z" fill="#1B1F3B"/>
+    <text x="178" y="266" fill="#FFFFFF" font-weight="700">book_genres</text>
+    <text x="178" y="289" fill="#1B1F3B">book_id</text><text x="290" y="289" text-anchor="end" fill="#2D4BFF">PK FK</text>
+    <text x="178" y="306" fill="#1B1F3B">genre_id</text><text x="290" y="306" text-anchor="end" fill="#2D4BFF">PK FK</text>
+
+    <!-- members -->
+    <rect x="496" y="226" width="128" height="98" rx="6" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="1.5"/>
+    <path d="M496 248 V232 a6 6 0 0 1 6 -6 H618 a6 6 0 0 1 6 6 V248 Z" fill="#1B1F3B"/>
+    <text x="504" y="242" fill="#FFFFFF" font-weight="700">members</text>
+    <text x="504" y="265" fill="#1B1F3B">id</text><text x="616" y="265" text-anchor="end" fill="#2D4BFF">PK</text>
+    <text x="504" y="282" fill="#1B1F3B">name</text>
+    <text x="504" y="299" fill="#1B1F3B">email</text><text x="616" y="299" text-anchor="end" fill="#2D4BFF">UK</text>
+    <text x="504" y="316" fill="#1B1F3B">membership_date</text>
+  </g>
+
+  <text x="326" y="346" font-family="Segoe UI, system-ui, sans-serif" font-size="11" fill="#5A6080">PK primary key   FK foreign key   UK unique</text>
+</svg>
